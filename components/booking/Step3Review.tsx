@@ -2,6 +2,8 @@
 
 import { CONSULTATIONS } from "@/config/consultations";
 import { BookingData } from "./BookingForm";
+import { loadRazorpay } from "@/lib/loadRazorpay";
+
 
 interface Props {
   data: BookingData;
@@ -12,6 +14,102 @@ export function Step3Review({ data, back }: Props) {
   const consultation = CONSULTATIONS.find(
     (c) => c.id === data.consultationId
   );
+
+
+async function createBooking() {
+  try {
+    const response = await fetch("/api/book", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      alert(result.error || "Unable to create booking.");
+      return;
+    }
+
+    console.log(result);
+
+    // We'll replace this with Razorpay next
+    //alert(`Booking created: ${result.bookingReference}`);
+ 
+const orderResponse = await fetch("/api/payment/order", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    bookingReference: result.bookingReference,
+  }),
+});
+
+const orderResult = await orderResponse.json();
+
+if (!orderResult.success) {
+  alert(orderResult.error);
+  return;
+}
+
+console.log(orderResult);
+
+const loaded = await loadRazorpay();
+
+if (!loaded) {
+  alert("Unable to load Razorpay.");
+  return;
+}
+
+const options = {
+  key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+
+  amount: orderResult.order.amount,
+
+  currency: orderResult.order.currency,
+
+  order_id: orderResult.order.id,
+
+  name: "Astro Open",
+
+  description: "Astrology Consultation",
+
+  handler(response: any) {
+    console.log(response);
+
+    // Next we'll verify the payment here
+  },
+
+  prefill: {
+    name: data.fullName,
+    email: data.email,
+    contact: data.mobile,
+  },
+
+  theme: {
+    color: "#111827",
+  },
+};
+
+const razorpay = new (window as any).Razorpay(options);
+
+razorpay.open();
+
+
+
+
+
+
+ } catch (error) {
+    console.error(error);
+    alert("Something went wrong.");
+  }
+}
+
+
 
   return (
     <div className="space-y-8">
@@ -106,7 +204,8 @@ export function Step3Review({ data, back }: Props) {
 
         <button
           className="rounded-full bg-yellow-400 px-8 py-3 font-semibold hover:bg-yellow-500"
-        >
+          onClick={createBooking}        
+>
           Proceed to Payment
         </button>
       </div>

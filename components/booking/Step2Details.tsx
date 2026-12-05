@@ -22,10 +22,70 @@ export function Step2Details({
   ) {
     const { name, value, type, checked } = e.target as HTMLInputElement;
 
+  if (name === "birthPlace") {
+    const parts = value.split(",");
+
     update({
-      [name]: type === "checkbox" ? checked : value,
-    } as Partial<BookingData>);
+      birthPlace: value,
+      birthCity: parts[0]?.trim() ?? "",
+      birthState: parts[1]?.trim() ?? "",
+      birthCountry: parts[2]?.trim() ?? "",
+    });
+
+    return;
   }
+
+  update({
+    [name]: type === "checkbox" ? checked : value,
+  } as Partial<BookingData>);
+  }
+
+function validate() {
+  if (!data.fullName.trim()) {
+    alert("Please enter your Full Name.");
+    return false;
+  }
+
+  if (!data.gender) {
+    alert("Please select your Gender.");
+    return false;
+  }
+
+  if (!data.mobile.trim()) {
+    alert("Please enter your Mobile Number.");
+    return false;
+  }
+
+  if (!data.birthDate) {
+    alert("Please enter your Birth Date.");
+    return false;
+  }
+
+  if (!data.birthTime) {
+    alert("Please enter your Birth Time.");
+    return false;
+  }
+
+  if (!(data.birthPlace ?? "").trim()) {
+    alert("Please enter your Birth Place.");
+    return false;
+  }
+
+  if (!data.question.trim()) {
+    alert("Please tell us what you would like guidance on.");
+    return false;
+  }
+
+  if (!data.serviceConsent) {
+    alert("Please confirm that the information is accurate.");
+    return false;
+  }
+
+  return true;
+}
+
+
+
 
   return (
     <div className="space-y-10">
@@ -34,6 +94,13 @@ export function Step2Details({
         <h1 className="text-4xl font-bold">
           Your Details
         </h1>
+
+<p className="mt-3 text-sm text-slate-500">
+  Fields marked with <span className="text-red-500">*</span> are required.
+</p>
+
+
+
 
         <p className="mt-2 text-slate-600">
           All information shared with Astro Open is kept
@@ -44,47 +111,113 @@ export function Step2Details({
       {/* Personal Information */}
 
       <section className="rounded-3xl border p-8">
-        <h2 className="mb-6 text-2xl font-semibold">
-          Personal Information
-        </h2>
-
+<h2 className="mb-6 text-2xl font-semibold">
+  👤 Personal Information
+</h2>       
         <div className="grid gap-6 md:grid-cols-2">
 
-          <input
-            name="fullName"
-            placeholder="Full Name *"
-            value={data.fullName}
-            onChange={handleChange}
-            className="rounded-xl border p-3"
-          />
 
-          <select
-            name="gender"
-            value={data.gender}
-            onChange={handleChange}
-            className="rounded-xl border p-3"
-          >
-            <option value="">Gender *</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
-          </select>
+<div className="space-y-2">
+  <label className="text-sm font-medium">
+    Full Name <span className="text-red-500">*</span>
+  </label>
 
-          <input
-            name="mobile"
-            placeholder="Mobile Number *"
-            value={data.mobile}
-            onChange={handleChange}
-            className="rounded-xl border p-3"
-          />
+  <input
+    name="fullName"
+    placeholder="As per your official documents"
+    value={data.fullName}
+    onChange={handleChange}
+    className="w-full rounded-xl border p-3"
+  />
 
-          <input
-            name="email"
-            placeholder="Email Address"
-            value={data.email}
-            onChange={handleChange}
-            className="rounded-xl border p-3"
-          />
+  <p className="text-xs text-slate-500">
+    This helps us prepare your consultation accurately.
+  </p>
+</div>
+
+
+<div className="space-y-3">
+  <label className="text-sm font-medium">
+    Gender <span className="text-red-500">*</span>
+  </label>
+
+  <div className="flex gap-6">
+    <label className="flex items-center gap-2">
+      <input
+        type="radio"
+        name="gender"
+        value="Male"
+        checked={data.gender === "Male"}
+        onChange={handleChange}
+      />
+      Male
+    </label>
+
+    <label className="flex items-center gap-2">
+      <input
+        type="radio"
+        name="gender"
+        value="Female"
+        checked={data.gender === "Female"}
+        onChange={handleChange}
+      />
+      Female
+    </label>
+
+    <label className="flex items-center gap-2">
+      <input
+        type="radio"
+        name="gender"
+        value="Other"
+        checked={data.gender === "Other"}
+        onChange={handleChange}
+      />
+      Other
+    </label>
+  </div>
+</div>
+
+<div className="space-y-2">
+  <label className="text-sm font-medium">
+    Mobile Number <span className="text-red-500">*</span>
+  </label>
+
+  <input
+    name="mobile"
+    type="tel"
+    inputMode="numeric"
+    maxLength={10}
+    placeholder="9876543210"
+    value={data.mobile}
+    onChange={handleChange}
+    className="w-full rounded-xl border p-3"
+  />
+
+  <p className="text-xs text-slate-500">
+    We'll use this to send your consultation updates.
+  </p>
+</div>
+
+
+<div className="space-y-2">
+  <label className="text-sm font-medium">
+    Email Address
+  </label>
+
+  <input
+    name="email"
+    type="email"
+    placeholder="yourname@example.com"
+    value={data.email}
+    onChange={handleChange}
+    className="w-full rounded-xl border p-3"
+  />
+
+  <p className="text-xs text-slate-500">
+    Optional. Your consultation summary and updates can be sent here.
+  </p>
+</div>
+
 
         </div>
       </section>
@@ -94,34 +227,64 @@ export function Step2Details({
       <section className="rounded-3xl border p-8">
 
         <h2 className="mb-6 text-2xl font-semibold">
-          Birth Details
+🎂 Birth Details       
         </h2>
 
         <div className="grid gap-6 md:grid-cols-2">
 
-          <input
-            type="date"
-            name="birthDate"
-            value={data.birthDate}
-            onChange={handleChange}
-            className="rounded-xl border p-3"
-          />
+<div className="space-y-2">
+  <label className="text-sm font-medium">
+    Birth Date <span className="text-red-500">*</span>
+  </label>
 
-          <input
-            type="time"
-            name="birthTime"
-            value={data.birthTime}
-            onChange={handleChange}
-            className="rounded-xl border p-3"
-          />
+  <input
+    type="date"
+    name="birthDate"
+    value={data.birthDate}
+    onChange={handleChange}
+    className="w-full rounded-xl border p-3"
+  />
 
-<input
-  name="birthPlace"
-  placeholder="Birth Place (City, State, Country) *"
-  value={data.birthPlace}
-  onChange={handleChange}
-  className="w-full rounded-xl border p-3"
-/>
+  <p className="text-xs text-slate-500">
+    Example: 15 Aug 1995
+  </p>
+</div>
+
+<div className="space-y-2">
+  <label className="text-sm font-medium">
+    Birth Time <span className="text-red-500">*</span>
+  </label>
+
+  <input
+    type="time"
+    name="birthTime"
+    value={data.birthTime}
+    onChange={handleChange}
+    className="w-full rounded-xl border p-3"
+  />
+
+</div>
+
+
+<div className="space-y-2 md:col-span-2">
+  <label className="text-sm font-medium">
+    Birth Place <span className="text-red-500">*</span>
+  </label>
+
+  <input
+    name="birthPlace"
+    placeholder="e.g. Pune, Maharashtra, India"
+    value={data.birthPlace}
+    onChange={handleChange}
+    className="w-full rounded-xl border p-3"
+  />
+
+  <p className="text-xs text-slate-500">
+    Enter City, State and Country separated by commas.
+  </p>
+</div>
+
+
         </div>
 
       </section>
@@ -131,18 +294,22 @@ export function Step2Details({
       <section className="rounded-3xl border p-8">
 
         <h2 className="mb-6 text-2xl font-semibold">
-          Consultation
-        </h2>
+⭐ Consultation Preferences      
+  </h2>
 
-        <select
-          name="consultationMode"
-          value={data.consultationMode}
-          onChange={handleChange}
-          className="mb-6 w-full rounded-xl border p-3"
-        >
-          <option>Online</option>
-          <option>In Person</option>
-        </select>
+
+<div className="mb-6 rounded-xl border border-blue-200 bg-blue-50 p-5">
+  <h3 className="font-semibold text-blue-900">
+    🌐 Consultation Mode
+  </h3>
+
+  <p className="mt-2 text-sm leading-6 text-blue-700">
+    Your consultation will be conducted online. Meeting details
+    will be shared after your payment has been successfully
+    completed.
+  </p>
+</div>
+
 
         <textarea
           name="question"
@@ -157,49 +324,69 @@ export function Step2Details({
 
       {/* Consent */}
 
-      <section className="rounded-3xl border p-8">
+{/* Consent */}
 
-        <label className="mb-4 flex gap-3">
-          <input
-            type="checkbox"
-            name="serviceConsent"
-            checked={data.serviceConsent}
-            onChange={handleChange}
-          />
+<section className="rounded-3xl border p-8">
 
-          <span>
-            I confirm the above information is accurate.
-          </span>
-        </label>
+  <h2 className="mb-6 text-2xl font-semibold">
+  
+🔒 Privacy & Consent
+</h2>
 
-        <label className="mb-4 flex gap-3">
-          <input
-            type="checkbox"
-            checked
-            readOnly
-          />
+  <div className="mb-6 rounded-xl border border-green-200 bg-green-50 p-5">
+    <div className="flex items-start gap-3">
+      <span className="text-2xl">🔒</span>
 
-          <span>
-            All information shared with Astro Open is kept
-            strictly confidential.
-          </span>
-        </label>
+      <div>
+        <h3 className="font-semibold text-green-800">
+          Your Privacy Matters
+        </h3>
 
-        <label className="flex gap-3">
-          <input
-            type="checkbox"
-            name="marketingConsent"
-            checked={data.marketingConsent}
-            onChange={handleChange}
-          />
+        <p className="mt-2 text-sm leading-6 text-green-700">
+          All information shared with <strong>Astro Open</strong> is
+          kept strictly confidential and is used only for preparing
+          your consultation. We never sell, share or disclose your
+          personal information to any third party.
+        </p>
+      </div>
+    </div>
+  </div>
 
-          <span>
-            I would like to receive updates from Astro Open
-            via Email / WhatsApp.
-          </span>
-        </label>
+  <label className="mb-5 flex items-start gap-3">
+    <input
+      type="checkbox"
+      name="serviceConsent"
+      checked={data.serviceConsent}
+      onChange={handleChange}
+      className="mt-1"
+    />
 
-      </section>
+    <span className="text-sm leading-6">
+      I confirm that all the information provided above is accurate
+      and belongs to me. I understand that incorrect birth details
+      may affect the accuracy of my consultation.
+      <span className="text-red-500"> *</span>
+    </span>
+  </label>
+
+  <label className="flex items-start gap-3">
+    <input
+      type="checkbox"
+      name="marketingConsent"
+      checked={data.marketingConsent}
+      onChange={handleChange}
+      className="mt-1"
+    />
+
+    <span className="text-sm leading-6">
+      I would like to receive astrology insights, offers and updates
+      from Astro Open via Email and WhatsApp. (Optional)
+    </span>
+  </label>
+
+</section>
+
+
 
       <div className="flex justify-between">
 
@@ -211,7 +398,10 @@ export function Step2Details({
         </button>
 
         <button
-          onClick={next}
+ onClick={() => {
+    if (validate()) {
+      next();
+    }}}
           className="rounded-full bg-yellow-400 px-6 py-3 font-semibold hover:bg-yellow-500"
         >
           Review Details

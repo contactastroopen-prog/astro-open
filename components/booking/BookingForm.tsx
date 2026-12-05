@@ -23,7 +23,7 @@ export interface BookingData {
 
   birthPlace: string;
 
-  consultationMode: "Online" | "In Person";
+  consultationMode: "Online";
 
   question: string;
 
@@ -45,6 +45,8 @@ const initialData: BookingData = {
   birthCity: "",
   birthState: "",
   birthCountry: "",
+
+  birthPlace: "",
 
   consultationMode: "Online",
 
