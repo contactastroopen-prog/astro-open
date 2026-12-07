@@ -15,13 +15,20 @@ export function Step2Details({
   next,
   back,
 }: Props) {
-  function handleChange(
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
-  ) {
-    const { name, value, type, checked } = e.target as HTMLInputElement;
 
+////////
+
+function handleChange(
+  e: React.ChangeEvent<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >
+) {
+  const { name, value, type, checked } = e.target as HTMLInputElement;
+
+
+
+
+  // Birth Place → Auto-fill City, State, Country
   if (name === "birthPlace") {
     const parts = value.split(",");
 
@@ -35,54 +42,137 @@ export function Step2Details({
     return;
   }
 
-  update({
-    [name]: type === "checkbox" ? checked : value,
-  } as Partial<BookingData>);
+  let finalValue: string | boolean =
+    type === "checkbox" ? checked : value;
+
+if (name === "fullName") {
+  finalValue = value.slice(0, 24);
+}
+
+
+  // Mobile Number → Only digits, max 10
+  if (name === "mobile") {
+    if (!/^\d*$/.test(value)) {
+      return;
+    }
+
+    finalValue = value.slice(0, 10);
   }
 
+  update({
+    [name]: finalValue,
+  } as Partial<BookingData>);
+}
+
+
+
+
+
+///////
+
+
 function validate() {
+  // Full Name
   if (!data.fullName.trim()) {
     alert("Please enter your Full Name.");
     return false;
   }
 
+  if (data.fullName.trim().length < 3) {
+    alert("Full Name must be at least 3 characters.");
+    return false;
+  }
+
+  // Gender
   if (!data.gender) {
     alert("Please select your Gender.");
     return false;
   }
 
+  // Mobile
   if (!data.mobile.trim()) {
-    alert("Please enter your Mobile Number.");
+    alert("Please enter your WhatsApp Mobile Number.");
     return false;
   }
 
+  if (data.mobile.length !== 10) {
+    alert("Please enter a valid 10-digit WhatsApp Mobile Number.");
+    return false;
+  }
+
+  // Email
+  if (!data.email.trim()) {
+    alert("Please enter your Email Address.");
+    return false;
+  }
+
+  const email = data.email.trim().toLowerCase();
+
+  if (!email.includes("@") || !email.includes(".com")) {
+    alert("Please enter a valid Email Address.");
+    return false;
+  }
+
+  // Birth Date
   if (!data.birthDate) {
-    alert("Please enter your Birth Date.");
+    alert("Please select your Birth Date.");
     return false;
   }
 
-  if (!data.birthTime) {
+  // Birth Time
+  if (!data.birthTime.trim()) {
     alert("Please enter your Birth Time.");
     return false;
   }
 
-  if (!(data.birthPlace ?? "").trim()) {
+  // Birth Place
+  if (!data.birthPlace.trim()) {
     alert("Please enter your Birth Place.");
     return false;
   }
 
+  const birthPlaceRegex =
+    /^[A-Za-z.'\-\s]+,\s*[A-Za-z.'\-\s]+,\s*[A-Za-z.'\-\s]+$/;
+
+  if (!birthPlaceRegex.test(data.birthPlace.trim())) {
+    alert(
+      "Birth Place must be entered as: City, State, Country."
+    );
+    return false;
+  }
+
+  // Question
   if (!data.question.trim()) {
     alert("Please tell us what you would like guidance on.");
     return false;
   }
 
+  if (data.question.trim().length < 10) {
+    alert("Please provide a little more detail about your question.");
+    return false;
+  }
+
+if (data.question.trim().length > 500) {
+  alert("Your question cannot be more than 600 characters.");
+  return false;
+}
+
+
+  // Consent
   if (!data.serviceConsent) {
-    alert("Please confirm that the information is accurate.");
+    alert(
+      "Please confirm that the information provided is accurate."
+    );
     return false;
   }
 
   return true;
 }
+
+
+
+
+
 
 
 
@@ -130,7 +220,7 @@ function validate() {
     className="w-full rounded-xl border p-3"
   />
 
-  <p className="text-xs text-slate-500">
+ <p className="text-xs text-slate-500">
     This helps us prepare your consultation accurately.
   </p>
 </div>
@@ -179,7 +269,7 @@ function validate() {
 
 <div className="space-y-2">
   <label className="text-sm font-medium">
-    Mobile Number <span className="text-red-500">*</span>
+    Whatsapp Mobile Number <span className="text-red-500">*</span>
   </label>
 
   <input
@@ -193,7 +283,7 @@ function validate() {
     className="w-full rounded-xl border p-3"
   />
 
-  <p className="text-xs text-slate-500">
+<p className="text-xs text-slate-500">
     We'll use this to send your consultation updates.
   </p>
 </div>
@@ -213,14 +303,14 @@ function validate() {
     className="w-full rounded-xl border p-3"
   />
 
-  <p className="text-xs text-slate-500">
+<p className="text-xs text-slate-500">
     Optional. Your consultation summary and updates can be sent here.
   </p>
 </div>
 
 
-        </div>
-      </section>
+</div>
+</section>
 
       {/* Birth Details */}
 
@@ -237,13 +327,15 @@ function validate() {
     Birth Date <span className="text-red-500">*</span>
   </label>
 
-  <input
-    type="date"
-    name="birthDate"
-    value={data.birthDate}
-    onChange={handleChange}
-    className="w-full rounded-xl border p-3"
-  />
+
+<input
+  type="date"
+  name="birthDate"
+  value={data.birthDate}
+  onChange={handleChange}
+  min="1900-01-01"
+  max={new Date().toISOString().split("T")[0]}
+/>
 
   <p className="text-xs text-slate-500">
     Example: 15 Aug 1995
@@ -262,9 +354,7 @@ function validate() {
     onChange={handleChange}
     className="w-full rounded-xl border p-3"
   />
-
 </div>
-
 
 <div className="space-y-2 md:col-span-2">
   <label className="text-sm font-medium">
@@ -283,8 +373,6 @@ function validate() {
     Enter City, State and Country separated by commas.
   </p>
 </div>
-
-
         </div>
 
       </section>
@@ -316,9 +404,15 @@ function validate() {
           rows={6}
           placeholder="What would you like guidance on? *"
           value={data.question}
+          maxLength={600}
           onChange={handleChange}
           className="w-full rounded-xl border p-3"
         />
+
+<div className="mt-1 text-right text-xs text-slate-500">
+  {data.question.length}/500 characters
+</div>
+
 
       </section>
 
@@ -398,11 +492,13 @@ function validate() {
         </button>
 
         <button
- onClick={() => {
-    if (validate()) {
-      next();
-    }}}
-          className="rounded-full bg-yellow-400 px-6 py-3 font-semibold hover:bg-yellow-500"
+onClick={() => {
+  if (validate()) {
+    next();
+  }
+}}       
+
+   className="rounded-full bg-yellow-400 px-6 py-3 font-semibold hover:bg-yellow-500"
         >
           Review Details
         </button>

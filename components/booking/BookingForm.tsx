@@ -62,9 +62,9 @@ export function BookingForm() {
   const [data, setData] =
     useState<BookingData>(initialData);
 
-  function nextStep() {
-    setStep((s) => Math.min(s + 1, 3));
-  }
+function nextStep() {
+  setStep((s) => Math.min(s + 1, 3));
+}
 
   function previousStep() {
     setStep((s) => Math.max(s - 1, 1));

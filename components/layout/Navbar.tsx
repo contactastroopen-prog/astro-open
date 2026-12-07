@@ -9,14 +9,14 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3">
           <div className="relative h-12 w-12 overflow-hidden rounded-full">
-            <Image
-              src="/logo.png"
-              alt="Astro Open"
-              fill
-              priority
-              className="object-contain"
-            />
-          </div>
+  <img
+    src="/logo.png"
+    alt="Astro Open"
+    className="cursor-pointer"
+  />
+
+
+ </div>
 
           <div>
             <h1 className="font-[family-name:var(--font-playfair)] text-2xl font-bold text-slate-900">

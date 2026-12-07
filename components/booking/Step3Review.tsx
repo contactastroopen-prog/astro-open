@@ -77,11 +77,53 @@ const options = {
 
   description: "Astrology Consultation",
 
-  handler(response: any) {
-    console.log(response);
+modal: {
+  ondismiss: function () {
+    alert("Payment was cancelled.");
 
-    // Next we'll verify the payment here
+    console.log("Razorpay popup closed");
+    // Later we'll redirect to a Payment Cancelled page
+    // or show a Retry Payment button.
   },
+},
+
+
+handler: async function (response: any) {
+
+  const verifyResponse = await fetch("/api/payment/verify", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      bookingReference: result.bookingReference,
+
+      razorpay_order_id: response.razorpay_order_id,
+
+      razorpay_payment_id: response.razorpay_payment_id,
+
+      razorpay_signature: response.razorpay_signature,
+    }),
+  });
+
+  const verifyResult = await verifyResponse.json();
+
+  if (!verifyResult.success) {
+    alert(verifyResult.error);
+    return;
+  };
+
+sessionStorage.setItem(
+  "booking",
+  JSON.stringify({
+    bookingReference: result.bookingReference,
+    paymentId: response.razorpay_payment_id,
+  })
+);
+
+window.location.href = "/booking/success";
+
+},
 
   prefill: {
     name: data.fullName,
@@ -95,6 +137,12 @@ const options = {
 };
 
 const razorpay = new (window as any).Razorpay(options);
+
+razorpay.on("payment.failed", function (response: any) {
+  console.log(response);
+
+  alert("Payment failed. Please try again.");
+});
 
 razorpay.open();
 
@@ -203,6 +251,7 @@ razorpay.open();
         </button>
 
         <button
+          type="button"
           className="rounded-full bg-yellow-400 px-8 py-3 font-semibold hover:bg-yellow-500"
           onClick={createBooking}        
 >
