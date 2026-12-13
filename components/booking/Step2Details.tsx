@@ -1,6 +1,8 @@
 "use client";
 
 import { BookingData } from "./BookingForm";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 
 interface Props {
   data: BookingData;
@@ -25,7 +27,7 @@ function handleChange(
 ) {
   const { name, value, type, checked } = e.target as HTMLInputElement;
 
-
+const isIndianNumber = data.mobile.startsWith("+91");
 
 
   // Birth Place → Auto-fill City, State, Country
@@ -95,24 +97,20 @@ function validate() {
     return false;
   }
 
-  if (data.mobile.length !== 10) {
-    alert("Please enter a valid 10-digit WhatsApp Mobile Number.");
-    return false;
-  }
-
   // Email
   if (!data.email.trim()) {
     alert("Please enter your Email Address.");
     return false;
   }
 
-  const email = data.email.trim().toLowerCase();
+const email = data.email.trim().toLowerCase();
 
-  if (!email.includes("@") || !email.includes(".com")) {
-    alert("Please enter a valid Email Address.");
-    return false;
-  }
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+if (!emailRegex.test(email)) {
+  alert("Please enter a valid Email Address.");
+  return false;
+}
   // Birth Date
   if (!data.birthDate) {
     alert("Please select your Birth Date.");
@@ -178,7 +176,7 @@ if (data.question.trim().length > 500) {
 
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-5">
 
       <div>
         <h1 className="text-4xl font-bold">
@@ -201,10 +199,10 @@ if (data.question.trim().length > 500) {
       {/* Personal Information */}
 
       <section className="rounded-3xl border p-8">
-<h2 className="mb-6 text-2xl font-semibold">
+<h2 className="mb-6 text-xl font-semibold">
   👤 Personal Information
 </h2>       
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
 
 
 <div className="space-y-2">
@@ -231,7 +229,7 @@ if (data.question.trim().length > 500) {
     Gender <span className="text-red-500">*</span>
   </label>
 
-  <div className="flex gap-6">
+  <div className="flex gap-4">
     <label className="flex items-center gap-2">
       <input
         type="radio"
@@ -272,16 +270,11 @@ if (data.question.trim().length > 500) {
     Whatsapp Mobile Number <span className="text-red-500">*</span>
   </label>
 
-  <input
-    name="mobile"
-    type="tel"
-    inputMode="numeric"
-    maxLength={10}
-    placeholder="9876543210"
-    value={data.mobile}
-    onChange={handleChange}
-    className="w-full rounded-xl border p-3"
-  />
+<PhoneInput
+  defaultCountry="in"
+  value={data.mobile}
+  onChange={(phone) => update({ mobile: phone })}
+/>
 
 <p className="text-xs text-slate-500">
     We'll use this to send your consultation updates.
@@ -291,7 +284,7 @@ if (data.question.trim().length > 500) {
 
 <div className="space-y-2">
   <label className="text-sm font-medium">
-    Email Address
+    Email Address <span className="text-red-500">*</span>
   </label>
 
   <input
@@ -304,8 +297,8 @@ if (data.question.trim().length > 500) {
   />
 
 <p className="text-xs text-slate-500">
-    Optional. Your consultation summary and updates can be sent here.
-  </p>
+We'll send your booking confirmation, meeting details and consultation summary here. 
+ </p>
 </div>
 
 
@@ -316,11 +309,11 @@ if (data.question.trim().length > 500) {
 
       <section className="rounded-3xl border p-8">
 
-        <h2 className="mb-6 text-2xl font-semibold">
+        <h2 className="mb-6 text-xl font-semibold">
 🎂 Birth Details       
         </h2>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
 
 <div className="space-y-2">
   <label className="text-sm font-medium">
@@ -381,7 +374,7 @@ if (data.question.trim().length > 500) {
 
       <section className="rounded-3xl border p-8">
 
-        <h2 className="mb-6 text-2xl font-semibold">
+        <h2 className="mb-6 text-xl font-semibold">
 ⭐ Consultation Preferences      
   </h2>
 
@@ -422,14 +415,14 @@ if (data.question.trim().length > 500) {
 
 <section className="rounded-3xl border p-8">
 
-  <h2 className="mb-6 text-2xl font-semibold">
+  <h2 className="mb-6 text-xl font-semibold">
   
 🔒 Privacy & Consent
 </h2>
 
   <div className="mb-6 rounded-xl border border-green-200 bg-green-50 p-5">
     <div className="flex items-start gap-3">
-      <span className="text-2xl">🔒</span>
+      <span className="text-xl">🔒</span>
 
       <div>
         <h3 className="font-semibold text-green-800">
@@ -482,11 +475,10 @@ if (data.question.trim().length > 500) {
 
 
 
-      <div className="flex justify-between">
-
+<div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
         <button
           onClick={back}
-          className="rounded-full border px-6 py-3"
+          className="rounded-full border px-6 py-2.5"
         >
           Back
         </button>
@@ -498,7 +490,7 @@ onClick={() => {
   }
 }}       
 
-   className="rounded-full bg-yellow-400 px-6 py-3 font-semibold hover:bg-yellow-500"
+   className="rounded-full bg-yellow-400 px-6 py-2.5 font-semibold hover:bg-yellow-500"
         >
           Review Details
         </button>

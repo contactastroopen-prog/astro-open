@@ -45,11 +45,8 @@ export const Step3Schema = z.object({
     .trim()
     .min(20, "Please provide a little more detail."),
 
-  serviceConsent: z.literal(true, {
-    errorMap: () => ({
-      message: "Please accept the Terms.",
-    }),
-  }),
-
+serviceConsent: z.literal(true, {
+  message: "Please accept the Terms.",
+}),
   marketingConsent: z.boolean(),
 });

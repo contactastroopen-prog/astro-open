@@ -1,6 +1,7 @@
 export interface Consultation {
   id: string;
   name: string;
+  popular?:boolean;
   price: number;
   duration: number;
   shortDescription: string;
@@ -11,6 +12,7 @@ export const CONSULTATIONS: Consultation[] = [
   {
     id: "general",
     name: "General Consultation",
+    popular: true,
     price: 2400,
     duration: 60,
     shortDescription:
@@ -19,8 +21,7 @@ export const CONSULTATIONS: Consultation[] = [
       "Career & Business",
       "Marriage & Relationships",
       "Health",
-      "Finance",
-      "Personal Growth",
+      "Finance & Personal Growth",
     ],
   },
   {

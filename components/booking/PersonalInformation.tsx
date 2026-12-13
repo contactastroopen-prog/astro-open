@@ -20,7 +20,7 @@ export function PersonalInformation({
   return (
     <section className="mt-16 rounded-3xl border bg-white p-8 shadow-sm">
 
-      <div className="mb-8">
+      <div className="mb-4">
         <h2 className="text-3xl font-bold">
           Personal Information
         </h2>
@@ -30,7 +30,7 @@ export function PersonalInformation({
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
 
         <div>
           <Label htmlFor="fullName">

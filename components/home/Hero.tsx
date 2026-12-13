@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
 
 export function Hero() {
   return (
@@ -24,10 +26,11 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Button className="rounded-full bg-yellow-400 px-8 py-6 text-lg text-slate-900 hover:bg-yellow-500">
+<Link href="/book">          
+  <Button className="rounded-full bg-yellow-400 px-8 py-6 text-lg text-slate-900 hover:bg-yellow-500">
               Book Your Consultation
             </Button>
-
+</Link>
             <Button
               variant="outline"
               className="rounded-full px-8 py-6 text-lg"

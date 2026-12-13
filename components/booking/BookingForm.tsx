@@ -5,6 +5,7 @@ import { ProgressBar } from "./ProgressBar";
 import { Step1Consultation } from "./Step1Consultation";
 import { Step2Details } from "./Step2Details";
 import { Step3Review } from "./Step3Review";
+import { Step4Payment } from "./Step4Payment";
 
 export interface BookingData {
   consultationId: string;
@@ -63,7 +64,7 @@ export function BookingForm() {
     useState<BookingData>(initialData);
 
 function nextStep() {
-  setStep((s) => Math.min(s + 1, 3));
+  setStep((s) => Math.min(s + 1, 4));
 }
 
   function previousStep() {
@@ -78,11 +79,19 @@ function nextStep() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16">
+
+<div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 md:py-12"
+style={{
+  position: "relative",
+  zIndex: 99999,
+}}
+>
+
+
 
       <ProgressBar
         step={step}
-        totalSteps={3}
+        totalSteps={4}
       />
 
       {step === 1 && (
@@ -106,8 +115,17 @@ function nextStep() {
         <Step3Review
           data={data}
           back={previousStep}
+          next={nextStep}
         />
       )}
+
+{step === 4 && (
+  <Step4Payment
+    data={data}
+    back={previousStep}
+  />
+)}
+
 
     </div>
   );

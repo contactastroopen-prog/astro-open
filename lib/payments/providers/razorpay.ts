@@ -1,22 +1,6 @@
-import {
-  CreatePaymentRequest,
-  PaymentResult,
-} from "../types";
+import Razorpay from "razorpay";
 
-import { PaymentProviderAdapter }
-from "../payment-engine";
-
-export class RazorpayProvider
-implements PaymentProviderAdapter {
-
-  async createOrder(
-    request: CreatePaymentRequest
-  ): Promise<PaymentResult> {
-
-    throw new Error(
-      "Not implemented yet."
-    );
-
-  }
-
-}
+export const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID!,
+  key_secret: process.env.RAZORPAY_KEY_SECRET!,
+});

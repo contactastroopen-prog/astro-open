@@ -17,7 +17,7 @@ export function ConsultationSelector({
           STEP 1
         </p>
 
-        <h2 className="mt-3 text-4xl font-bold">
+        <h2 className="mt-3 text-1xl font-bold">
           Choose Your Consultation
         </h2>
 
@@ -27,7 +27,7 @@ export function ConsultationSelector({
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         {CONSULTATIONS.map((consultation) => (
           <ConsultationCard
             key={consultation.id}
@@ -35,6 +35,7 @@ export function ConsultationSelector({
             description={consultation.description}
             duration={consultation.duration}
             price={consultation.price}
+            popular={consultation.popular}
             selected={selected === consultation.id}
             onClick={() => onSelect(consultation.id)}
           />

@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@import "react-phone-number-input/style.css";
 :root {
   /* Brand Colors */
   --background: #fffdf7;
@@ -31,3 +31,5 @@ h5,
 h6 {
   font-family: var(--font-playfair), serif;
 }
+
+

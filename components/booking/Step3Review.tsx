@@ -3,14 +3,15 @@
 import { CONSULTATIONS } from "@/config/consultations";
 import { BookingData } from "./BookingForm";
 import { loadRazorpay } from "@/lib/loadRazorpay";
-
+import { useState } from "react";
 
 interface Props {
   data: BookingData;
   back: () => void;
+  next: () => void;
 }
 
-export function Step3Review({ data, back }: Props) {
+export function Step3Review({ data, back, next }: Props) {
   const consultation = CONSULTATIONS.find(
     (c) => c.id === data.consultationId
   );
@@ -160,7 +161,7 @@ razorpay.open();
 
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div>
         <h1 className="text-4xl font-bold">
           Review Your Details
@@ -171,7 +172,7 @@ razorpay.open();
         </p>
       </div>
 
-      <div className="rounded-3xl border p-8 space-y-8">
+      <div className="rounded-3xl border p-8 space-y-5">
 
         <section>
           <h2 className="mb-3 text-xl font-semibold">
@@ -242,18 +243,18 @@ razorpay.open();
         </p>
       </div>
 
-      <div className="flex justify-between">
-        <button
+<div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">      
+  <button
           onClick={back}
-          className="rounded-full border px-6 py-3"
+          className="rounded-full border px-6 py-2.5"
         >
           Back
         </button>
 
         <button
           type="button"
-          className="rounded-full bg-yellow-400 px-8 py-3 font-semibold hover:bg-yellow-500"
-          onClick={createBooking}        
+          className="rounded-full bg-yellow-400 px-8 py-2.5 font-semibold hover:bg-yellow-500"
+          onClick={next}        
 >
           Proceed to Payment
         </button>

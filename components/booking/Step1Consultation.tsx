@@ -4,6 +4,7 @@ import { CONSULTATIONS } from "@/config/consultations";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import type { BookingData } from "./BookingForm";
+import { Star } from "lucide-react";
 
 interface Props {
   data: BookingData;
@@ -17,51 +18,62 @@ export function Step1Consultation({
   next,
 }: Props) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-1">
       <div className="text-center">
-        <h1 className="text-4xl font-bold">
+        <h1 className="text-2xl font-bold">
           Choose Your Consultation
         </h1>
 
-        <p className="mt-3 text-slate-600">
-          Select the consultation that best matches your needs.
-        </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-5 lg:grid-cols-2">
         {CONSULTATIONS.map((item) => {
           const selected = data.consultationId === item.id;
 
           return (
-            <Card
+            <div
               key={item.id}
-              onClick={() =>
-                update({
-                  consultationId: item.id,
-                })
-              }
+              onClick={() =>{
+  update({
+              consultationId: item.id,
+                });
+              }}
               className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
                 selected
-                  ? "border-2 border-yellow-400 shadow-lg"
+                  ? "border-4 border-yellow-400 shadow-lg"
                   : "border"
-              }`}
+              }`
+		}
             >
-              <CardContent className="space-y-5 p-7">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h2 className="text-2xl font-bold">
-                      {item.name}
-                    </h2>
 
-                    <p className="mt-2 text-slate-600">
-                      {item.shortDescription}
-                    </p>
-                  </div>
+  <CardContent className="space-y-3 p-5">
 
-                  <div className="rounded-full bg-yellow-100 px-4 py-2 text-lg font-bold text-yellow-700">
-                    ₹{item.price}
-                  </div>
-                </div>
+<div className="flex items-start justify-between">
+  <div>
+    <div className="flex items-center gap-2">
+      <h2 className="text-xl font-bold">
+        {item.name}
+      </h2>
+
+      {item.popular && (
+ <Star
+    className="h-4 w-4 fill-yellow-400 text-yellow-400"
+  />     
+ )}
+    </div>
+
+    <p className="mt-2 text-slate-600">
+      {item.shortDescription}
+    </p>
+  </div>
+
+  <div className="rounded-full bg-yellow-100 px-4 py-2">
+    <span className="text-2xl font-bold text-yellow-700">
+      ₹{item.price}
+    </span>
+  </div>
+</div>
+
 
                 <div className="space-y-2">
                   {item.includes.map((feature) => (
@@ -75,24 +87,27 @@ export function Step1Consultation({
                   ))}
                 </div>
 
-                <div className="border-t pt-4 text-sm text-slate-500">
+                <div className="border-t pt-3 text-sm text-slate-500">
                   {item.duration} Minutes Consultation
                 </div>
               </CardContent>
-            </Card>
+            </div>
           );
         })}
       </div>
 
-      <div className="flex justify-end">
-        <Button
-          size="lg"
-          disabled={!data.consultationId}
-          onClick={next}
-        >
-          Continue
-        </Button>
-      </div>
+<div className="mt-8 border-t border-slate-200 pt-4">
+  <div className="flex justify-end">
+    <Button
+      size="lg"
+      onClick={next}
+      className="rounded-full px-8"
+    >
+      Continue →
+    </Button>
+  </div>
+</div>
+
     </div>
-  );
+    );
 }
