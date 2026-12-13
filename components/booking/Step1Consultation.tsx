@@ -21,7 +21,7 @@ export function Step1Consultation({
     <div className="space-y-1">
       <div className="text-center">
         <h1 className="text-2xl font-bold">
-          Choose Your Consultation
+          JKJKJKJKJK Choose Your Consultation
         </h1>
 
       </div>
