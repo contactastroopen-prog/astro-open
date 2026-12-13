@@ -30,6 +30,9 @@ export async function POST(req: NextRequest) {
 */
 
 const { bookingReference } = await req.json();
+
+const origin = new URL(req.url).origin;
+
 const response = await ordersController.createOrder({
   body: {
     intent: CheckoutPaymentIntent.Capture,
@@ -48,8 +51,10 @@ const response = await ordersController.createOrder({
       brandName: "Astro Open",
       landingPage: OrderApplicationContextLandingPage.Login,
       userAction: OrderApplicationContextUserAction.PayNow,
-      returnUrl: `${process.env.NEXT_PUBLIC_APP_URL}/api/payment/paypal/capture`,
-      cancelUrl: `${process.env.NEXT_PUBLIC_APP_URL}/payment/cancelled`,
+returnUrl: `${origin}/api/payment/paypal/capture`,
+cancelUrl: `${origin}/book`, 
+     //returnUrl: `${process.env.NEXT_PUBLIC_APP_URL}/api/payment/paypal/capture`,
+      //cancelUrl: `${process.env.NEXT_PUBLIC_APP_URL}/payment/cancelled`,
     },
   },
 });
