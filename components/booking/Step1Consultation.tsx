@@ -20,7 +20,7 @@ export function Step1Consultation({
   return (
     <div className="space-y-1">
       <div className="text-center">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-xl font-bold">
           Choose Your Consultation
         </h1>
 

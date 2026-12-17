@@ -16,7 +16,7 @@ const testimonials = [
       "You have a calming way, just talking to you has taken my worry away. Thank you",
   },
   {
-    name: "Jamshedput",
+    name: "Jamshedpur",
     role: "Career Guidance",
     quote:
       "Your predication about my job scenario was absolutely right, with timeline. Thank you for your help",

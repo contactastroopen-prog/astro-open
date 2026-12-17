@@ -13,7 +13,7 @@ export function Hero() {
             Trusted Vedic Astrology Consultations
           </p>
 
-          <h1 className="mb-8 font-[family-name:var(--font-playfair)] text-5xl font-bold leading-tight text-slate-900 md:text-7xl">
+          <h1 className="mb-8 font-[family-name:var(--font-playfair)] text-4xl font-bold leading-tight text-slate-900 md:text-6xl">
             Discover Clarity
             <br />
             Through Ancient Wisdom
