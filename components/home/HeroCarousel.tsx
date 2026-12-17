@@ -6,19 +6,19 @@ import Link from "next/link";
 
 const slides = [
   {
-    image: "/hero1.png",
+    image: "/images/hero/hero1.png",
     alt: "Cosmic sunrise symbolizing Vedic astrology and new beginnings",
   },
   {
-    image: "/hero2.png",
+    image: "/images/hero/hero2.png",
     alt: "Ancient Vedic wisdom with celestial symbols",
   },
   {
-    image: "/hero3.png",
+    image: "/images/hero/hero3.png",
     alt: "Peaceful spiritual landscape representing guidance and clarity",
   },
   {
-    image: "/hero4.png",
+    image: "/images/hero/hero4.png",
     alt: "Golden sunrise representing transformation and life journey",
   },
 ];
