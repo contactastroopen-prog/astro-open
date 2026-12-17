@@ -6,23 +6,34 @@ import Link from "next/link";
 
 const slides = [
   {
-    image: "/images/hero/hero1.png",
-    alt: "Cosmic sunrise symbolizing Vedic astrology and new beginnings",
+    desktop: "/images/hero/desktop/hero1.png",
+    mobile: "/images/hero/mobile/hero1.png",
+    title: "Ancient Wisdom\nModern Guidance",
+    subtitle:
+      "Personalized Vedic astrology consultations rooted in trust, honesty and clarity.",
   },
   {
-    image: "/images/hero/hero2.png",
-    alt: "Ancient Vedic wisdom with celestial symbols",
+    desktop: "/images/hero/desktop/hero2.png",
+    mobile: "/images/hero/mobile/hero2.png",
+    title: "Your Kundali\nYour Blueprint",
+    subtitle:
+      "Gain deep insights into career, marriage, finance and life's purpose.",
   },
   {
-    image: "/images/hero/hero3.png",
-    alt: "Peaceful spiritual landscape representing guidance and clarity",
+    desktop: "/images/hero/desktop/hero3.png",
+    mobile: "/images/hero/mobile/hero3.png",
+    title: "Find Answers\nWith Confidence",
+    subtitle:
+      "Traditional Vedic wisdom explained in a practical, modern way.",
   },
   {
-    image: "/images/hero/hero4.png",
-    alt: "Golden sunrise representing transformation and life journey",
+    desktop: "/images/hero/desktop/hero4.png",
+    mobile: "/images/hero/mobile/hero4.png",
+    title: "Navigate Life\nWith Clarity",
+    subtitle:
+      "Authentic guidance to help you make better decisions with confidence.",
   },
 ];
-
 
 
 /*
@@ -57,6 +68,24 @@ const slides = [
 export default function HeroCarousel() {
   const [current, setCurrent] = useState(0);
 
+const [isMobile, setIsMobile] = useState(false);
+
+useEffect(() => {
+  const handleResize = () => {
+    setIsMobile(window.innerWidth < 768);
+  };
+
+  handleResize();
+
+  window.addEventListener("resize", handleResize);
+
+  return () => window.removeEventListener("resize", handleResize);
+}, []);
+
+
+
+
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
@@ -66,7 +95,7 @@ export default function HeroCarousel() {
   }, []);
 
   return (
-    <section className="relative h-screen overflow-hidden">
+    <section className="relative min-h-[85vh] md:h-screen">
 
       {/* Background Slides */}
 
@@ -78,8 +107,8 @@ export default function HeroCarousel() {
           }`}
         >
 <Image
-  src={slide.image}
-  alt={slide.alt}
+  src={isMobile ? slide.mobile : slide.desktop}
+  alt="Astrology"
   fill
   priority={index === 0}
   className={`object-cover transition-transform duration-[7000ms] ease-linear ${
@@ -100,7 +129,7 @@ export default function HeroCarousel() {
 
       <div className="relative z-20 flex h-full items-center">
 
-        <div className="mx-auto w-full max-w-7xl px-6">
+        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
 
           <div className="max-w-2xl animate-fadeIn">
 
@@ -109,7 +138,7 @@ export default function HeroCarousel() {
             </p>
 
 
-<h1 className="font-serif text-5xl md:text-7xl font-bold leading-tight text-white drop-shadow-2xl">
+<h1 className="font-serif text-4xl sm:text-5xl md:text-7xl font-bold leading-tight text-white drop-shadow-2xl">
   Ancient Wisdom
   <br />
   for Modern Life
@@ -119,7 +148,7 @@ export default function HeroCarousel() {
 
 
 
-<p className="mt-8 text-lg md:text-xl leading-8 text-gray-200 drop-shadow-lg">
+<p className="mt-8 text-base md:text-xl leading-8 text-gray-200 drop-shadow-lg">
 
 Receive authentic Vedic Astrology guidance rooted in
 Trust, Honesty and Care.
@@ -132,7 +161,7 @@ important decisions.
 
        </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-10 flex flex-col flex flex-col sm:flex-row gap-4 sm:flex-row">
 
               <Link
                 href="/book"

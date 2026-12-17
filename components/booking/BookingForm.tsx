@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ProgressBar } from "./ProgressBar";
 import { Step1Consultation } from "./Step1Consultation";
 import { Step2Details } from "./Step2Details";
@@ -63,13 +63,32 @@ export function BookingForm() {
   const [data, setData] =
     useState<BookingData>(initialData);
 
+
+
+useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}, [step]);
+
 function nextStep() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+
   setStep((s) => Math.min(s + 1, 4));
 }
 
-  function previousStep() {
-    setStep((s) => Math.max(s - 1, 1));
-  }
+function previousStep() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+
+  setStep((s) => Math.max(s - 1, 1));
+}  
 
   function update(values: Partial<BookingData>) {
     setData((old) => ({
