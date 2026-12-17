@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   title: "About Astro Open",
   description:
-    "Learn about Astro Open and Avinash's journey in Vedic Astrology.",
+    "Learn about Astro Open and Abinash's journey in Vedic Astrology.",
 };
 
 export default function AboutPage() {
@@ -27,8 +27,7 @@ export default function AboutPage() {
             </p>
 
             <p className="mt-6 leading-8 text-slate-600">
-              Avinash has been a dedicated student of Vedic Astrology for over
-              three years. His philosophy is simple: live in the present
+              Abinash has been a dedicated student of Vedic Astrology and Bhrigu Nandi Nadi. His philosophy is simple: live in the present
               moment, help people sincerely, and use astrology as a means of
               bringing clarity and confidence to life's important decisions.
             </p>
@@ -40,7 +39,7 @@ export default function AboutPage() {
             </p>
 
             <p className="mt-6 leading-8 text-slate-600">
-              Till date, Avinash has analysed more than <strong>500+
+              Till date, Abinash has analysed more than <strong>500+
               Kundalis</strong>. His consultations combine both Nadi and
               Parashari systems of Vedic Astrology to provide practical,
               personalized guidance.
@@ -59,7 +58,7 @@ export default function AboutPage() {
           <div className="flex justify-center">
             <Image
               src="/images/about/avinash.png"
-              alt="Astrologer Avinash"
+              alt="Astrologer Abinash"
               width={500}
               height={650}
               className="object-cover
