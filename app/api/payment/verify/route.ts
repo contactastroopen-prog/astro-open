@@ -101,7 +101,7 @@ const formattedPhone = phone.startsWith("91")
   : `91${phone}`;
 
 
-console.log("Formatted phone:", formattedPhone);
+console.log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Formatted phone:", formattedPhone);
 
 
 try{
@@ -116,7 +116,7 @@ ${appointment.booking_reference}
 
 Thank you for choosing Astro Open.
 
-We will contact you within 24 hours to schedule your consultation.
+We will contact you within 1 hours to schedule your consultation.
 
 - Astro Open`
 );

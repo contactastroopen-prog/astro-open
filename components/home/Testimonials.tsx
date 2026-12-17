@@ -2,22 +2,24 @@ import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Coming Soon",
-    role: "Career Consultation",
+    name: "Mexico",
+    role: "General Consultation",
     quote:
-      "Our first client stories will be featured here after launch. We are committed to delivering guidance that people genuinely trust.",
-  },
+"Many thanks for everything, I’m really grateful. Thanks for being a light on my path, Thank you for existing in this beautiful Universe. 🌟  May you be very happy today, tomorrow & always.”Millions of blessings!! 🪷✨"  
+
+
+},
   {
-    name: "Coming Soon",
+    name: "Bangalore",
     role: "Relationship Consultation",
     quote:
-      "Every consultation is personal, confidential and focused on helping you move forward with clarity.",
+      "You have a calming way, just talking to you has taken my worry away. Thank you",
   },
   {
-    name: "Coming Soon",
-    role: "Life Guidance",
+    name: "Jamshedput",
+    role: "Career Guidance",
     quote:
-      "We believe lasting trust is built through honest guidance and meaningful conversations.",
+      "Your predication about my job scenario was absolutely right, with timeline. Thank you for your help",
   },
 ];
 

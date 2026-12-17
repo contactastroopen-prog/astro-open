@@ -28,7 +28,29 @@ export async function sendAdminNotificationEmail(data: AdminEmail) {
       from: FROM,
       to: ADMIN_EMAIL,
       subject: "New Paid Consultation",
-      html: `...`,
+html: `
+  <h2>New Paid Consultation</h2>
+
+  <p><strong>Booking Reference:</strong> ${data.bookingReference}</p>
+
+  <p><strong>Name:</strong> ${data.fullName}</p>
+
+  <p><strong>Email:</strong> ${data.email}</p>
+
+  <p><strong>Mobile:</strong> ${data.mobile}</p>
+
+  <p><strong>Amount:</strong> ₹${data.amount}</p>
+
+  <p><strong>Question:</strong></p>
+
+  <p>${data.question}</p>
+
+  <hr />
+
+  <p>Please contact the customer within <strong>1 hour</strong>.</p>
+`,
+
+
     });
 
     console.log("Admin email:", result);

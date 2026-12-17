@@ -1,75 +1,92 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 
-interface BookingData {
-  bookingReference: string;
-  paymentId: string;
+interface SuccessPageProps {
+  searchParams: Promise<{
+    bookingReference?: string;
+    payment?: string;
+  }>;
 }
 
-export default function SuccessPage() {
-  const [booking, setBooking] = useState<BookingData | null>(null);
+export default async function BookingSuccessPage({
+  searchParams,
+}: SuccessPageProps) {
+  const params = await searchParams;
 
-  useEffect(() => {
-    const data = sessionStorage.getItem("booking");
+  const bookingReference =
+    params.bookingReference ?? "Not Available";
 
-    if (data) {
-      setBooking(JSON.parse(data));
-    }
-  }, []);
+  const paymentMethod =
+    params.payment?.toUpperCase() ?? "SUCCESSFUL";
 
   return (
-    <main className="min-h-screen bg-[#FFFDF7] flex items-center justify-center px-6">
-      <div className="max-w-xl w-full rounded-2xl bg-white shadow-lg p-10">
+    <main className="min-h-screen bg-[#FFFDF7] px-4 py-12">
+      <div className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm md:p-10">
 
-        <div className="text-center text-6xl mb-6">
-          ✅
+        <div className="mb-8 flex justify-center">
+          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-green-100 text-5xl">
+            ✅
+          </div>
         </div>
 
-        <h1 className="text-3xl font-bold text-center">
-          Payment Successful
+        <h1 className="text-center text-3xl font-bold text-slate-900">
+          Booking Confirmed!
         </h1>
 
-        <p className="text-center mt-3 text-gray-600">
-          Thank you for booking your consultation with Astro Open.
+        <p className="mt-4 text-center text-slate-600">
+          Thank you for choosing <strong>Astro Open</strong>.
+          <br />
+          Your payment has been received successfully.
         </p>
 
-        {booking && (
-          <div className="mt-8 space-y-4 rounded-xl bg-gray-50 p-6">
+        <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+          <div className="flex justify-between">
+            <span className="text-slate-500">
+              Booking Reference
+            </span>
 
-            <div>
-              <p className="font-semibold">
-                Booking Reference
-              </p>
-
-              <p>{booking.bookingReference}</p>
-            </div>
-
-            <div>
-              <p className="font-semibold">
-                Payment ID
-              </p>
-
-              <p>{booking.paymentId}</p>
-            </div>
-
+            <span className="font-bold text-slate-900">
+              {bookingReference}
+            </span>
           </div>
-        )}
 
-        <p className="mt-8 text-center text-sm text-gray-500">
-          We'll contact you within 24 hours to schedule your consultation.
-        </p>
+          <div className="mt-4 flex justify-between">
+            <span className="text-slate-500">
+              Payment Status
+            </span>
 
-        <div className="mt-8 text-center">
-          <Link
-            href="/"
-            className="rounded-xl bg-black px-6 py-3 text-white"
-          >
-            Return Home
-          </Link>
+            <span className="font-semibold text-green-600">
+              {paymentMethod}
+            </span>
+          </div>
         </div>
 
+        <div className="mt-8 rounded-2xl bg-slate-50 p-6">
+          <h2 className="mb-4 text-lg font-semibold">
+            What happens next?
+          </h2>
+
+          <ul className="space-y-3 text-slate-700">
+            <li>✅ Our team will review your booking.</li>
+
+            <li>
+              ✅ We'll contact you within <strong>1 hour</strong> to
+              schedule your consultation.
+            </li>
+
+            <li>
+              ✅ Please keep your phone and email accessible.
+            </li>
+          </ul>
+        </div>
+
+        <div className="mt-10">
+          <Link
+            href="/"
+            className="block rounded-full bg-yellow-400 py-3 text-center font-semibold transition hover:bg-yellow-500"
+          >
+            Return to Home
+          </Link>
+        </div>
       </div>
     </main>
   );

@@ -56,7 +56,10 @@ export async function startPaypalPayment(data: BookingData) {
 }
 
 
-export async function startRazorpayPayment(data: BookingData) {
+export async function startRazorpayPayment(
+  data: BookingData,
+  setVerifyingPayment: React.Dispatch<React.SetStateAction<boolean>>
+) {
   // Paste the ENTIRE existing createBooking() code here
    try {
 
@@ -115,6 +118,9 @@ modal: {
   },
 },
 handler: async function (response: any) {
+
+setVerifyingPayment(true);
+
   const verifyResponse = await fetch("/api/payment/verify", {
     method: "POST",
     headers: {
@@ -144,7 +150,12 @@ sessionStorage.setItem(
   })
 );
 
-window.location.href = "/booking/success";
+
+window.location.href =
+  `/booking/success?bookingReference=${result.bookingReference}&payment=Razorpay`;
+
+
+
 },
   prefill: {
     name: data.fullName,
@@ -189,22 +200,44 @@ const [paymentMethod, setPaymentMethod] = useState<
 >("razorpay");
 
 const [loading, setLoading] = useState(false);
-
-
-
+const [verifyingPayment, setVerifyingPayment] = useState(false);
 
 
 async function handlePayment() {
-if (paymentMethod === "razorpay") {
-    await startRazorpayPayment(data);
-} else {
+  setLoading(true);
 
-console.log("Calling Paypal");
-   await startPaypalPayment(data);
+  try {
+    if (paymentMethod === "razorpay") {
+await startRazorpayPayment(data, setVerifyingPayment);
+    } else {
+      await startPaypalPayment(data);
+    }
+  } finally {
+    setLoading(false);
+  }
 }
 
-}
+if (verifyingPayment) {
   return (
+    <div className="py-20 text-center">
+      <div className="text-5xl mb-6">⏳</div>
+
+      <h2 className="text-2xl font-bold">
+        Verifying your payment...
+      </h2>
+
+      <p className="mt-4 text-slate-600">
+        Please don't close this page.
+      </p>
+    </div>
+  );
+} else 
+return (
+
+
+
+
+
     <div className="space-y-5">
 
       <div>
@@ -288,14 +321,12 @@ console.log("Calling Paypal");
         </button>
 
 
-        <button
-          type="button"
-          className="rounded-full bg-yellow-400 px-8 py-2.5 font-semibold hover:bg-yellow-500"
-  onClick={handlePayment}        
+<button
+  type="button"
+  onClick={handlePayment}
+  disabled={loading}
+  className="min-w-[220px] rounded-full bg-yellow-400 px-8 py-3 font-semibold transition hover:bg-yellow-500 disabled:cursor-not-allowed disabled:opacity-60"
 >
-          Proceed to Payment
-
-
   {loading
     ? "Processing..."
     : paymentMethod === "razorpay"

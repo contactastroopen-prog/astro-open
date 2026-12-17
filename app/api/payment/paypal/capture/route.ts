@@ -56,9 +56,12 @@ export async function GET(req: NextRequest) {
 
     // Already paid?
     if (appointment.payment_status === "paid") {
-      return NextResponse.redirect(
-        new URL("/booking/success", req.url)
-      );
+const successUrl = new URL("/booking/success", req.url);
+successUrl.searchParams.set("bookingReference", bookingReference);
+successUrl.searchParams.set("payment", "PayPal");
+
+return NextResponse.redirect(successUrl);
+
     }
 
     // Update appointment
@@ -121,9 +124,13 @@ We will contact you within 24 hours to schedule your consultation.
       amount: appointment.amount,
     });
 
-    return NextResponse.redirect(
-      new URL("/booking/success", req.url)
-    );
+const successUrl = new URL("/booking/success", req.url);
+successUrl.searchParams.set("bookingReference", bookingReference);
+successUrl.searchParams.set("payment", "PayPal");
+
+return NextResponse.redirect(successUrl);
+
+
   } catch (err) {
     console.error(err);
 
